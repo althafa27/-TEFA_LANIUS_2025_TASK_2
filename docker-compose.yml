@@ -1,0 +1,19 @@
+services:
+  directus:
+    image: directus/directus:latest
+    ports:
+      - "8055:8055"
+    volumes:
+      - ./directus_data:/data
+    environment:
+      KEY: "mysecretkey"
+      SECRET: "mysecretsecret"
+      ADMIN_EMAIL: "admin@example.com"
+      ADMIN_PASSWORD: "password"
+      ADMIN_ACCOUNTABILITY: "all"
+      DB_CLIENT: "sqlite3"
+      DB_FILENAME: "/data/database.sqlite"
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "http://localhost:3000"
+      CORS_METHODS: "GET,POST,PATCH,DELETE"
+      CORS_HEADERS: "Content-Type,Authorization"
